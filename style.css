@@ -1,0 +1,196 @@
+:root {
+  --bg: #14110f;
+  --card: #1e1a17;
+  --card-2: #2a2420;
+  --text: #f3ece4;
+  --muted: #a39587;
+  --accent: #e8a04a;
+  --heart: #ff4d6d;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: radial-gradient(circle at top, #2b221b, var(--bg));
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: var(--text);
+}
+
+.player {
+  display: flex;
+  gap: 32px;
+  width: 100%;
+  max-width: 880px;
+  padding: 32px;
+  background: var(--card);
+  border-radius: 24px;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, .5);
+}
+
+/* ---------- Turntable ---------- */
+.deck {
+  position: relative;
+  flex: 0 0 280px;
+  height: 280px;
+  background: var(--card-2);
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.record {
+  width: 230px;
+  height: 230px;
+  border-radius: 50%;
+  background: repeating-radial-gradient(#111 0 2px, #1b1b1b 2px 4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: spin 4s linear infinite;
+  animation-play-state: paused;
+}
+.player.playing .record { animation-play-state: running; }
+
+.label {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #2a1a05;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.tonearm {
+  position: absolute;
+  top: 18px;
+  right: 26px;
+  width: 6px;
+  height: 120px;
+  background: #cfc5b9;
+  border-radius: 4px;
+  transform-origin: top center;
+  transform: rotate(-25deg);
+  transition: transform .5s;
+}
+.player.playing .tonearm { transform: rotate(8deg); }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---------- Panel ---------- */
+.panel { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+
+.now small { color: var(--accent); text-transform: uppercase; letter-spacing: 2px; font-size: 11px; }
+.title-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 4px; }
+.titles { min-width: 0; }
+.now h1 { font-size: 22px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.now p { color: var(--muted); font-size: 14px; }
+
+button {
+  background: none;
+  border: none;
+  color: var(--text);
+  cursor: pointer;
+}
+button svg { width: 22px; height: 22px; fill: currentColor; display: block; }
+
+/* Favourite (heart) button */
+.fav-btn, .row-fav {
+  color: var(--muted);
+  transition: transform .15s, color .15s;
+}
+.fav-btn:hover, .row-fav:hover { transform: scale(1.15); }
+.fav-btn.active, .row-fav.active { color: var(--heart); }
+.fav-btn svg { width: 28px; height: 28px; }
+
+.progress-wrap { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--muted); }
+.progress-wrap input { flex: 1; }
+
+input[type="range"] { accent-color: var(--accent); cursor: pointer; }
+
+.controls { display: flex; align-items: center; justify-content: center; gap: 22px; }
+.controls button:hover { color: var(--accent); }
+.play-btn {
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #2a1a05 !important;
+  display: flex; align-items: center; justify-content: center;
+}
+.play-btn svg { width: 28px; height: 28px; }
+.icon-pause { display: none !important; }
+.player.playing .icon-play { display: none !important; }
+.player.playing .icon-pause { display: block !important; }
+
+.extras { display: flex; align-items: center; justify-content: space-between; }
+.volume { display: flex; align-items: center; gap: 8px; }
+.volume input { width: 110px; }
+
+.autoplay { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); cursor: pointer; user-select: none; }
+.switch { width: 34px; height: 18px; border-radius: 9px; background: #444; position: relative; transition: background .2s; }
+.switch::after { content: ""; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: #fff; transition: transform .2s; }
+.autoplay.on .switch { background: var(--accent); }
+.autoplay.on .switch::after { transform: translateX(16px); }
+
+/* ---------- Tabs ---------- */
+.tabs { display: flex; gap: 6px; background: var(--card-2); padding: 4px; border-radius: 12px; }
+.tab {
+  flex: 1;
+  padding: 8px 6px;
+  border-radius: 9px;
+  font-size: 13px;
+  color: var(--muted);
+  transition: background .2s, color .2s;
+}
+.tab:hover { color: var(--text); }
+.tab.active { background: var(--accent); color: #2a1a05; font-weight: 600; }
+.count {
+  display: inline-block;
+  min-width: 18px;
+  padding: 0 5px;
+  margin-left: 3px;
+  border-radius: 9px;
+  background: rgba(0, 0, 0, .25);
+  font-size: 11px;
+}
+
+.list-head { display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+.clear-btn { color: var(--heart); font-size: 12px; text-transform: none; letter-spacing: 0; }
+.clear-btn:hover { text-decoration: underline; }
+
+/* ---------- Song list ---------- */
+#songList { list-style: none; max-height: 220px; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; }
+#songList li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+#songList li:hover { background: var(--card-2); }
+#songList li.current { background: rgba(232, 160, 74, .15); }
+.row-info { flex: 1; min-width: 0; }
+.row-title { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row-artist { font-size: 12px; color: var(--muted); }
+.row-time { font-size: 11px; color: var(--muted); white-space: nowrap; }
+.row-fav svg { width: 20px; height: 20px; }
+.row-index { width: 18px; text-align: center; font-size: 12px; color: var(--muted); }
+
+.empty { text-align: center; color: var(--muted); font-size: 14px; padding: 24px 0; }
+
+@media (max-width: 760px) {
+  .player { flex-direction: column; padding: 20px; align-items: center; }
+  .deck { flex: none; }
+  .panel { width: 100%; }
+}

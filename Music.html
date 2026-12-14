@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vinyl Music Player</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="player" id="player">
+
+  <!-- Turntable -->
+  <div class="deck">
+    <div class="record"><div class="label"><span>VINYL</span></div></div>
+    <div class="tonearm"></div>
+  </div>
+
+  <!-- Controls & info -->
+  <div class="panel">
+
+    <div class="now">
+      <small>Now Playing</small>
+      <div class="title-row">
+        <div class="titles">
+          <h1 id="title">Song Title</h1>
+          <p id="artist">Artist Name</p>
+        </div>
+        <button class="fav-btn" id="favBtn" title="Add to favourites">
+          <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.1C1 8.8 2.7 5 6.3 5c2 0 3.5 1.1 4.2 2.3h3C14.2 6.1 15.7 5 17.7 5c3.6 0 5.3 3.8 3.9 6.9C19.5 16.4 12 21 12 21z"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="progress-wrap">
+      <span id="currentTime">0:00</span>
+      <input type="range" id="progress" min="0" max="100" step="0.1" value="0">
+      <span id="duration">0:00</span>
+    </div>
+
+    <div class="controls">
+      <button id="prev" title="Previous">
+        <svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zM9.5 12 18 18V6z"/></svg>
+      </button>
+      <button class="play-btn" id="playBtn" title="Play / Pause">
+        <svg class="icon-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        <svg class="icon-pause" viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+      </button>
+      <button id="next" title="Next">
+        <svg viewBox="0 0 24 24"><path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z"/></svg>
+      </button>
+    </div>
+
+    <div class="extras">
+      <div class="volume">
+        <button id="muteBtn" title="Mute">
+          <svg id="volIcon" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9zM16.5 12a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg>
+        </button>
+        <input type="range" id="volume" min="0" max="100" value="70">
+      </div>
+      <div class="autoplay on" id="autoplayToggle" title="Autoplay next song">
+        <div class="switch"></div><span>Autoplay</span>
+      </div>
+    </div>
+
+    <!-- Tabs: Playlist / Favourites / Recently Played -->
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-tab="playlist">Playlist</button>
+      <button class="tab" data-tab="favorites">Favourites <span class="count" id="favCount">0</span></button>
+      <button class="tab" data-tab="recent">Recently Played</button>
+    </div>
+
+    <div class="list-head">
+      <span id="listLabel">All songs</span>
+      <button class="clear-btn" id="clearRecent" hidden>Clear history</button>
+    </div>
+
+    <ul id="songList"></ul>
+    <p class="empty" id="emptyMsg" hidden></p>
+
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
